@@ -127,6 +127,25 @@ export default function CustomerHomeScreen() {
           <QuickActions />
         </View>
 
+        {/* Independent Interbank Transfer Module Entry */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open Interbank Transfer (RTGS, NPSB, BEFTN)"
+          onPress={() => router.push(ROUTES.interbank)}
+          style={({ pressed }) => [styles.interbankBanner, pressed && styles.interbankPressed]}
+        >
+          <View style={styles.interbankIconPlate}>
+            <Icon name="trending-up" size={20} color={colors.primary} />
+          </View>
+          <View style={styles.interbankTexts}>
+            <Text style={styles.interbankTitle}>Interbank Transfer (RTGS · NPSB · BEFTN)</Text>
+            <Text style={styles.interbankSub}>
+              Send BDT to simulated external banks with live status tracking
+            </Text>
+          </View>
+          <Icon name="chevron-right" size={18} color={colors.primary} />
+        </Pressable>
+
         {/* My Account Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -258,6 +277,41 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: spacing.md,
+  },
+  interbankBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    backgroundColor: colors.primaryLight,
+    borderWidth: 1,
+    borderColor: colors.primaryMuted,
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.base,
+    paddingVertical: spacing.md,
+  },
+  interbankPressed: {
+    opacity: 0.9,
+  },
+  interbankIconPlate: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  interbankTexts: {
+    flex: 1,
+  },
+  interbankTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.textPrimary,
+  },
+  interbankSub: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginTop: 2,
   },
   sectionTitle: {
     fontSize: 18, // Figma specification: 18 pt weight 600
