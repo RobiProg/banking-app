@@ -168,6 +168,22 @@ export default function AdminDashboardScreen() {
               </View>
               <Icon name="chevron-right" size={18} color={colors.textSecondary} />
             </Pressable>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Interbank clearing and reconciliation"
+              onPress={() => router.push(ROUTES.adminInterbank)}
+              style={({ pressed }) => [styles.quickCard, pressed && styles.pressed]}
+            >
+              <View style={styles.actionIconCircle}>
+                <Icon name="trending-up" size={24} color={colors.primary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.quickCardTitle}>Interbank Clearing & Reconciliation</Text>
+                <Text style={styles.quickCardDesc}>Process BEFTN batches, reverse simulated settlements & verify ledger</Text>
+              </View>
+              <Icon name="chevron-right" size={18} color={colors.primary} />
+            </Pressable>
           </View>
         </View>
 
